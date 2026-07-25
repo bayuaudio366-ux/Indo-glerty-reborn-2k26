@@ -1,0 +1,242 @@
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+local Rayfield = loadstring(game:HttpGet("https://sirius.menu/rayfield"))()
+
+local Window = Rayfield:CreateWindow({
+    Name = "Indo Hub",
+    LoadingTitle = "Indo Hub",
+    LoadingSubtitle = "Loading...",
+
+    ConfigurationSaving = {
+        Enabled = false
+    },
+
+    KeySystem = false
+})
+
+local Main = Window:CreateTab("Main", 4483362458)
+local Tempat = Window:CreateTab("Tempat", 4483362458)
+
+-- =========================
+-- TELEPORT
+-- =========================
+
+local function TeleportTo(Position)
+    local Character = LocalPlayer.Character
+
+    if Character then
+        Character:PivotTo(Position)
+    end
+end
+
+-- =========================
+-- KOORDINAT AUTO KERJA
+-- =========================
+
+local JobBrewog = CFrame.new(4021.779297, 23.301165, -415.372559)
+local TruckBrewog = CFrame.new(4005.444092, 23.243219, -367.170624)
+local Gudang1 = CFrame.new(4028.975098, 23.285540, -371.261627)
+local Gudang2 = CFrame.new(4019.540771, 35.910114, -362.828979)
+
+local AutoKerja = false
+local AutoKerjaRunning = false
+local TPDelay = 1.2
+
+-- =========================
+-- AUTO KERJA
+-- =========================
+
+Main:CreateToggle({
+    Name = "Auto Kerja",
+    CurrentValue = false,
+
+    Callback = function(Value)
+
+        AutoKerja = Value
+
+        if not AutoKerja then
+            return
+        end
+
+        if AutoKerjaRunning then
+            return
+        end
+
+        AutoKerjaRunning = true
+
+        task.spawn(function()
+
+            while AutoKerja do
+
+                -- Ambil Job Brewog
+                TeleportTo(JobBrewog)
+                task.wait(TPDelay)
+
+                if not AutoKerja then
+                    break
+                end
+
+                -- Ke Truck Brewog
+                TeleportTo(TruckBrewog)
+                task.wait(TPDelay)
+
+                if not AutoKerja then
+                    break
+                end
+
+                -- 5 kali ambil dan antar ke Gudang 1
+                for i = 1, 5 do
+
+                    if not AutoKerja then
+                        break
+                    end
+
+                    TeleportTo(TruckBrewog)
+                    task.wait(TPDelay)
+
+                    if not AutoKerja then
+                        break
+                    end
+
+                    TeleportTo(Gudang1)
+                    task.wait(TPDelay)
+
+                end
+
+                if not AutoKerja then
+                    break
+                end
+
+                -- Ambil 1 barang lagi
+                TeleportTo(TruckBrewog)
+                task.wait(TPDelay)
+
+                if not AutoKerja then
+                    break
+                end
+
+                -- Antar ke Gudang 2
+                TeleportTo(Gudang2)
+                task.wait(TPDelay)
+
+            end
+
+            AutoKerjaRunning = false
+
+        end)
+
+    end
+})
+
+-- =========================
+-- TEMPAT
+-- =========================
+
+Tempat:CreateButton({
+    Name = "Jual Lighting",
+    Callback = function()
+        TeleportTo(CFrame.new(4017.47, 23.45, 184.40))
+    end
+})
+
+Tempat:CreateButton({
+    Name = "Jual Genset",
+    Callback = function()
+        TeleportTo(CFrame.new(4436.59, 23.04, 138.14))
+    end
+})
+
+Tempat:CreateButton({
+    Name = "Jual Rigging",
+    Callback = function()
+        TeleportTo(CFrame.new(3106.39, 24.56, 407.38))
+    end
+})
+
+Tempat:CreateButton({
+    Name = "Jual Power",
+    Callback = function()
+        TeleportTo(CFrame.new(4070.41, 22.91, -1489.59))
+    end
+})
+
+Tempat:CreateButton({
+    Name = "Markas Tiongkok Gank",
+    Callback = function()
+        TeleportTo(CFrame.new(4030.17, 23.20, -1130.37))
+    end
+})
+
+Tempat:CreateButton({
+    Name = "Markas Brewog",
+    Callback = function()
+        TeleportTo(CFrame.new(4024.63, 23.30, -405.99))
+    end
+})
+
+Tempat:CreateButton({
+    Name = "Dealer",
+    Callback = function()
+        TeleportTo(CFrame.new(4024.46, 23.82, -2263.77))
+    end
+})
+
+Tempat:CreateButton({
+    Name = "Toko Uap",
+    Callback = function()
+        TeleportTo(CFrame.new(3725.36, 23.38, 191.00))
+    end
+})
+
+Tempat:CreateButton({
+    Name = "Toko NGK",
+    Callback = function()
+        TeleportTo(CFrame.new(3197.97, 23.38, 481.04))
+    end
+})
+
+Tempat:CreateButton({
+    Name = "Toko 3D",
+    Callback = function()
+        TeleportTo(CFrame.new(4500.15, 23.39, 168.29))
+    end
+})
+
+Tempat:CreateButton({
+    Name = "Toko Maxgen",
+    Callback = function()
+        TeleportTo(CFrame.new(3086.92, 23.86, 19.30))
+    end
+})
+
+Tempat:CreateButton({
+    Name = "Toko Parathel Pusat",
+    Callback = function()
+        TeleportTo(CFrame.new(2521.11, 24.02, 611.48))
+    end
+})
+
+Tempat:CreateButton({
+    Name = "Toko Wijaya",
+    Callback = function()
+        TeleportTo(CFrame.new(2312.24, 23.14, 169.10))
+    end
+})
+
+Tempat:CreateButton({
+    Name = "Bank",
+    Callback = function()
+        TeleportTo(CFrame.new(4648.30, 23.57, -1310.59))
+    end
+})
+
+-- =========================
+-- NOTIFICATION
+-- =========================
+
+Rayfield:Notify({
+    Title = "Indo Hub",
+    Content = "Berhasil dijalankan!",
+    Duration = 5
+})
